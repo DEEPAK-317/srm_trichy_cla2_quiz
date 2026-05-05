@@ -917,7 +917,7 @@ async function doLogin() {
   if (!reg || !pw) { showErr(err, 'Please enter both Registration Number and Password.'); return; }
 
   try {
-    const res = await fetch('http://localhost:3000/login', {
+    const res = await fetch('/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reg, pw })
@@ -954,7 +954,7 @@ async function doRegister() {
   if (pw !== pw2)    { showErr(err, 'Passwords do not match.'); return; }
 
   try {
-    const res = await fetch('http://localhost:3000/register', {
+    const res = await fetch('/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reg, name, cls, dob, email, pw })
@@ -1103,7 +1103,7 @@ async function submitQuiz() {
 
   // Save to DB
   try {
-    await fetch('http://localhost:3000/save-result', {
+    await fetch('/save-result', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1180,7 +1180,7 @@ let adminDataCache = [];
 
 async function renderAdmin() {
   try {
-    const res = await fetch('http://localhost:3000/results');
+    const res = await fetch('/results');
     adminDataCache = await res.json();
   } catch(e) { adminDataCache = []; }
   

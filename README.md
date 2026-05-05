@@ -15,7 +15,7 @@ This repository contains the backend Express server required to upgrade your loc
    ```bash
    node server.js
    ```
-4. The server will run on `http://localhost:3000` and automatically connect to your Neon DB.
+4. The server will run on `` and automatically connect to your Neon DB.
 
 ## 2. Database Initialization
 You can execute the SQL query located in `init.sql` directly in the Neon Console's SQL Editor to set up your `results` table. 
@@ -34,4 +34,4 @@ This codebase is ready to be deployed.
    - Value: `postgresql://neondb_owner:npg_ZWNPf8S3sUQu@ep-wispy-tree-amq1i06l-pooler.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
    *(Render will provide its own PORT variable automatically).*
 
-Once deployed, make sure to update the URLs in your frontend `fetch` calls from `http://localhost:3000` to your new production URL.
+Once deployed, make sure to update the URLs in your frontend `fetch` calls from `` to your new production URL.

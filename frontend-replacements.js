@@ -7,7 +7,7 @@
 // 1. SAVING A RESULT (Replace your localStorage save logic)
 async function saveQuizResult(studentData) {
   try {
-    const response = await fetch('http://localhost:3000/save-result', {
+    const response = await fetch('/save-result', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -39,7 +39,7 @@ async function saveQuizResult(studentData) {
 // 2. FETCHING RESULTS (Replace your localStorage get logic for admin dashboard)
 async function fetchAllResults() {
   try {
-    const response = await fetch('http://localhost:3000/results');
+    const response = await fetch('/results');
     const results = await response.json();
     
     if (response.ok) {
